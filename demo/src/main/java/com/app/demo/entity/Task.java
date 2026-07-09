@@ -1,0 +1,58 @@
+package com.app.demo.entity;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import com.app.demo.entity.Enums.TaskPriority;
+import com.app.demo.entity.Enums.TaskStatus;
+
+ import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Entity
+@Table(name = "task")
+@Data
+public class Task {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    private Long id;  
+    
+    String title;
+    String description;
+
+    @Enumerated(EnumType.STRING)
+    private TaskStatus status;
+
+    @Enumerated(EnumType.STRING)
+    private TaskPriority priority;
+
+    @Column(name = "due_date")
+    private LocalDate dueDate;      
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;    
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;    
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "module_id")
+    private ProjectModule module;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assigned_to")
+    private User assignedTo;
+
+
+    
+}
