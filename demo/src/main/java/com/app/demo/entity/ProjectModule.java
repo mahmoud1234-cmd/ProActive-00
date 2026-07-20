@@ -4,8 +4,12 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -19,12 +23,13 @@ import lombok.Data;
 @Table(name = "project_module")
 @Data
 public class ProjectModule {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String name;
-    private String description; 
 
+    private String name;
+    private String description;
 
     @Column(name = "progress_pct")
     private Integer progressPct;
@@ -37,13 +42,13 @@ public class ProjectModule {
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
-    @ManyToOne
+
+    @JsonBackReference("project-modules")
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id")
     private Project project;
 
+    @JsonManagedReference("module-tasks")
     @OneToMany(mappedBy = "module")
     private List<Task> tasks = new ArrayList<>();
-    
-
-
 }

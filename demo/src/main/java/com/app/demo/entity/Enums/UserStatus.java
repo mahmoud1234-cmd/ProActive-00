@@ -4,5 +4,12 @@ public enum UserStatus {
     ACTIF,
     INACTIF,
     SUSPENDU,
-    SUPPRIME
+    SUPPRIME,
+    APPROVED,
+    REJECTED,
+    PENDING,
+    LOCKED,
+    DELETED,
+    ARCHIVED,
+    BANNED,
 }

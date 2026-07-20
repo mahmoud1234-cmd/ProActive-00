@@ -5,8 +5,9 @@ import java.time.LocalDateTime;
 
 import com.app.demo.entity.Enums.TaskPriority;
 import com.app.demo.entity.Enums.TaskStatus;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
- import jakarta.persistence.Column;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -17,18 +18,23 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Entity
 @Table(name = "task")
 @Data
 public class Task {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) 
-    private Long id;  
-    
-    String title;
-    String description;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank
+    @Column(nullable = false)
+    private String title;
+
+    private String description;
 
     @Enumerated(EnumType.STRING)
     private TaskStatus status;
@@ -37,22 +43,21 @@ public class Task {
     private TaskPriority priority;
 
     @Column(name = "due_date")
-    private LocalDate dueDate;      
+    private LocalDate dueDate;
 
     @Column(name = "created_at")
-    private LocalDateTime createdAt;    
+    private LocalDateTime createdAt;
 
     @Column(name = "updated_at")
-    private LocalDateTime updatedAt;    
+    private LocalDateTime updatedAt;
 
+    // ⭐ AJOUTER @JsonIgnore SUR LES RELATIONS
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "module_id")
     private ProjectModule module;
-    
+
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assigned_to")
-    private User assignedTo;
-
-
-    
-}
+    private User assignedTo;}
