@@ -9,7 +9,8 @@ import com.app.demo.entity.Enums.ProjectMethodology;
 import com.app.demo.entity.Enums.ProjectPriority;
 import com.app.demo.entity.Enums.ProjectStatus;
 import com.app.demo.entity.Enums.ProjectType;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -27,6 +28,7 @@ import lombok.Data;
 @Entity
 @Table(name = "project")
 @Data
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Project {
 
     @Id
@@ -69,9 +71,14 @@ public class Project {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    @JsonManagedReference("project-modules")
+    // ⭐ SUPPRIMER @JsonManagedReference
+    // ⭐ AJOUTER @JsonIgnore
+    @JsonIgnore
     @OneToMany(mappedBy = "project")
     private List<ProjectModule> modules = new ArrayList<>();
-     @ManyToMany(mappedBy = "projects")
+    
+    // ⭐ AJOUTER @JsonIgnore
+    @JsonIgnore
+    @ManyToMany(mappedBy = "projects")
     private List<User> users = new ArrayList<>();
 }

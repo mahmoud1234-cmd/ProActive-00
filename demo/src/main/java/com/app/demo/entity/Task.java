@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import com.app.demo.entity.Enums.TaskPriority;
 import com.app.demo.entity.Enums.TaskStatus;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -17,6 +18,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -24,6 +27,7 @@ import lombok.Data;
 @Entity
 @Table(name = "task")
 @Data
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Task {
 
     @Id
@@ -51,13 +55,26 @@ public class Task {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // ⭐ AJOUTER @JsonIgnore SUR LES RELATIONS
-    @JsonIgnore
+    // ⭐ RELATION AVEC L'UTILISATEUR
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "assigned_to")
+    @JsonIgnoreProperties({"password", "createdAt", "updatedAt", "projects", "projectMemberships"})
+    private User assignedTo;
+
+    // ⭐ RELATION AVEC LE MODULE
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "module_id")
+    @JsonIgnore  // ⭐ IGNORER LA RELATION MODULE
     private ProjectModule module;
 
-    @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "assigned_to")
-    private User assignedTo;}
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+}

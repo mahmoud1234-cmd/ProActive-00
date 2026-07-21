@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.app.demo.dto.TaskDTO;
 import com.app.demo.entity.Project;
 import com.app.demo.entity.Task;
 import com.app.demo.entity.User;
@@ -47,12 +48,12 @@ public class DashboardController {
         stats.put("activeProjects", activeProjects.size());
 
         // Nombre total de tâches
-        List<Task> allTasks = taskService.getAllTasks();
+        List<TaskDTO> allTasks = taskService.getAllTasks();
         stats.put("totalTasks", allTasks.size());
 
         // Nombre de tâches terminées
         int completedTasks = 0;
-        for (Task task : allTasks) {
+        for (TaskDTO task : allTasks) {
             if (task.getStatus() == TaskStatus.TERMINE) {
                 completedTasks++;
             }
