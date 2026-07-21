@@ -13,8 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.app.demo.dto.TaskDTO;
 import com.app.demo.entity.Project;
-import com.app.demo.entity.Task;
-import com.app.demo.entity.User;
+ import com.app.demo.entity.User;
 import com.app.demo.entity.Enums.TaskStatus;
 import com.app.demo.service.ProjectService;
 import com.app.demo.service.TaskService;
